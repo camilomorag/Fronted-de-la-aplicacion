@@ -1,0 +1,10 @@
+.app-container {
+  min-height: 100vh;
+  padding: 20px;
+  background: #ecf0f1;
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 20px auto 0 auto;
+}

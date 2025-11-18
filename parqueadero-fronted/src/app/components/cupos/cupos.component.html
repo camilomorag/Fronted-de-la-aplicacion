@@ -1,0 +1,59 @@
+<section class="acciones-section cupos-section">
+  <div class="cabecera">
+    <h2>Cupos del Parqueadero</h2>
+    <p class="subtitle">
+      Vista general de los puestos del parqueadero 🅿️
+    </p>
+  </div>
+
+  <div class="filtros">
+    <button
+      class="filtro-btn"
+      [class.active]="filtroEstado === 'TODOS'"
+      (click)="filtroEstado = 'TODOS'">
+      Todos
+    </button>
+    <button
+      class="filtro-btn"
+      [class.active]="filtroEstado === 'DISPONIBLE'"
+      (click)="filtroEstado = 'DISPONIBLE'">
+      Disponibles
+    </button>
+    <button
+      class="filtro-btn"
+      [class.active]="filtroEstado === 'OCUPADO'"
+      (click)="filtroEstado = 'OCUPADO'">
+      Ocupados
+    </button>
+    <button
+      class="filtro-btn"
+      [class.active]="filtroEstado === 'RESERVADO'"
+      (click)="filtroEstado = 'RESERVADO'">
+      Reservados
+    </button>
+
+    <button class="reload-btn" (click)="cargarCupos()">
+      🔄 Actualizar
+    </button>
+  </div>
+
+  <p *ngIf="cargando">Cargando cupos...</p>
+  <p *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</p>
+
+  <div class="mapa-parqueadero" *ngIf="!cargando && !errorMsg">
+    <div
+      class="cupo-card"
+      *ngFor="let cupo of filtrarCupos()"
+      [ngClass]="getClaseEstado(cupo)">
+      <div class="cupo-numero">
+        Nivel {{ cupo.nivel }} - {{ cupo.numero }}
+      </div>
+      <div class="cupo-tipo">
+        {{ cupo.tipo }}
+      </div>
+      <div class="cupo-estado">
+        {{ cupo.estado }}
+      </div>
+    </div>
+  </div>
+</section>
